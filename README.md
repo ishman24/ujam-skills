@@ -8,7 +8,7 @@ Este repositorio contiene la configuración, plugins y el conjunto de **habilida
 
 Los instrumentos virtuales de la familia **UJAM** destacan por su enorme calidad sonora y su motor físico/estilístico, pero presentan una arquitectura de control muy particular (teclados divididos en dos zonas, interruptores de articulación por debajo del Do central, ruedas de modulación/pitchbend con funciones propietarias no estándar y motores de inteligencia armónica).
 
-Para que un agente de IA pueda componer música profesional y coherente sin caer en disonancias, "barro" frecuencial o desincronizaciones rítmicas, hemos desarrollado una tríada de skills especializadas que cubren las tres familias principales de instrumentos UJAM: **Virtual Guitarist**, **Beatmaker** y **Virtual Bassist**.
+Para que un agente de IA pueda componer música profesional y coherente sin caer en disonancias, "barro" frecuencial o desincronizaciones rítmicas, hemos desarrollado cuatro skills especializadas que cubren las cuatro familias principales de instrumentos UJAM: **Virtual Guitarist**, **Beatmaker**, **Virtual Bassist** y **Usynth**.
 
 ---
 
@@ -105,6 +105,40 @@ Skill de composición, diseño tímbrico y modelado de bajo de sesión.
 
 ---
 
+### 🎹 `ujam-usynth`
+Skill maestra de diseño sonoro, selección de títulos, secuenciación y automatización para el ecosistema de sintetizadores y teclados **UJAM Usynth** (arquitectura *frame-based* dentro de un único plugin VST3 `USYNTH`).
+
+- **Instrumentos Soportados (16 Títulos)**:
+  - **2080** (Synthwave, Outrun, 80s retro)
+  - **BOUNCE** (Y2K Club, R&B, workstation digital)
+  - **CARAMEL** (Pads exuberantes, cálidos y atmosféricos)
+  - **CORE** (Esenciales de estudio por Peter Gorges)
+  - **DELUXE** (Teclados vintage de Soul, R&B, Pop y Hip-Hop)
+  - **DRIVE** (House y electrónica de alta energía)
+  - **DUST** (Lo-Fi, texturas desgastadas y espacio liminal)
+  - **EUPHORIA** (Anthems EDM, arpegios y risers)
+  - **FLUID** (Melodic Techno, pads y arpegios evolutivos)
+  - **GLAM** (Pop moderno y synth-pop)
+  - **PIXEL** (Chiptune / 8-bit y 16-bit con David Wise)
+  - **STRANGER** (Paisajes oscuros, sci-fi/horror, con 50 presets de *Sunglasses Kid*)
+  - **SUAVE** (Future funk, neo-soul, acordes jazzy y tape-warmth)
+  - **TURBO-XT** (Romplers de los 90: M1/JV/Proteus, con 50 presets de *U96*)
+  - **VORTEX** (Trance Y2K, supersaws y bajos rápidos)
+  - **WEBCORE** (Hyperpop, Digicore y Glitch Pop)
+- **Motor y Controles Globales (32 parámetros VST3 en MorningDAW)**:
+  - **Dual-Layer Multi-Síntesis**: 2 capas independientes con 1 a 7 osciladores (Virtual Analog, Wavetable, FM y Multisample), filtros multimodo, 2 envolventes de 5 etapas + Mod Env y matriz de modulación de 12 vías.
+  - **Bloque Synthesizer**: Macros *hardware* **`Dark/Bright`** y **`Fast/Slow`** (cableados a múltiples parámetros internos) + 3 *Smart Knobs* contextuales **`SYN Var 1–3`**.
+  - **Bloque Finisher**: Motor multiefectos (modos *Single*, *Dual* y *Quad*, ~88–90 presets) con macro **`Effect`** y **`FX Var 1–4`**.
+  - **Sequencer / Arpeggiator**: Con `SEQ On`, la octava **`C1–B1` (MIDI 36–47)** actúa como *Sequencer Control Octave* (teclas blancas suben complejidad; negras `F#/G#/A#` disparan *ratchets*). Incluye `Sync` (`Beat`/`Key`), `Latch`, `Rate`, `Note Length` (subir a 90–100% para arpegios *pseudo-legato*), `Swing`, `Octaves` (1–4) y `Pattern Length`.
+  - **Delay & Ambience**: 22 presets de delay y 22 de reverb/ambience capaces de llegar al 100% *wet*.
+  - **Global & Surprise**: Bloqueo por **`Scale`** y **`Chord`** (acordes de 1 dedo), `Dynamic`, `Octave` (sin mover la octava de control), `Tune` (±50 cents) y motor **`Surprise`** con 8 *snapshots* temporales.
+- **Archivos de Referencia**:
+  - [`SKILL.md`](.agents/skills/ujam-usynth/SKILL.md)
+  - [`usynth-titles-guide.md`](.agents/skills/ujam-usynth/references/usynth-titles-guide.md)
+  - [`usynth-parameters-and-mcp.md`](.agents/skills/ujam-usynth/references/usynth-parameters-and-mcp.md)
+
+---
+
 ## 3. Demostración Práctica en MorningDAW: Suite Multi-Pista
 
 Para verificar la cohesión armónica y rítmica de las skills, se programó una suite completa de **32 compases (128 pulsos / ~1:04 min) a 120 BPM en tonalidad de Do Menor (C Minor)** distribuida en 4 pistas simultáneas dentro de MorningDAW:
@@ -147,7 +181,10 @@ MCP-CONFIG/
 │   │   ├── ujam-beatmaker/
 │   │   │   ├── SKILL.md
 │   │   │   └── references/
-│   │   └── ujam-virtual-bassist/
+│   │   ├── ujam-virtual-bassist/
+│   │   │   ├── SKILL.md
+│   │   │   └── references/
+│   │   └── ujam-usynth/
 │   │       ├── SKILL.md
 │   │       └── references/
 │   └── mcp_config.json                # Excluido de Git (credenciales/token)
